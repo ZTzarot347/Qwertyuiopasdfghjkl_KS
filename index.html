@@ -86,15 +86,18 @@ h2.h{font-size:26px;margin:14px 0 6px}
 body.sz-l{--btnh:56px;--fs:18px;--qtyw:44px}
 body.sz-xl{--btnh:68px;--fs:20px;--qtyw:54px}
 #payBar{display:none}
-body.pay-fix #payBar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--card);border-top:1px solid var(--line);box-shadow:0 -2px 8px rgba(0,0,0,.1);padding:8px 12px;gap:10px;align-items:center}
-body.pay-fix #payBar .pt{flex:1;font-size:24px;font-weight:700;color:var(--brand);white-space:nowrap;text-align:right}
-body.pay-fix #payBar button{flex:none;min-width:130px}
+body.pay-fix.t-kasir #payBar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--card);border-top:1px solid var(--line);box-shadow:0 -2px 8px rgba(0,0,0,.1);padding:8px 12px;gap:10px;align-items:center}
+body:not(.t-kasir) #payBar{display:none!important}
+body.pay-fix.t-kasir #payBar .pt{flex:1;font-size:24px;font-weight:700;color:var(--brand);white-space:nowrap;text-align:right}
+body.pay-fix.t-kasir #payBar button{flex:none;min-width:130px}
 body.pay-fix #cardPay{display:none}
-body.pay-fix.nav-bot #payBar{bottom:var(--navh,56px)}
-body.pay-fix main{padding-bottom:90px}
+body.pay-fix.nav-bot.t-kasir #payBar{bottom:var(--navh,56px)}
 body.nav-bot nav{position:fixed;left:0;right:0;bottom:0;top:auto;border-top:1px solid var(--line);border-bottom:0;box-shadow:0 -2px 8px rgba(0,0,0,.08)}
 body.nav-bot main{padding-bottom:80px}
-body.nav-bot.pay-fix main{padding-bottom:150px}
+body.pay-fix.t-kasir main{padding-bottom:90px}
+body.nav-bot.pay-fix.t-kasir main{padding-bottom:150px}
+body.pay-fix:not(.t-kasir):not(.nav-bot) main{padding-bottom:14px}
+body.pay-fix:not(.t-kasir).nav-bot main{padding-bottom:80px}
 body.hand-l #payBar{flex-direction:row-reverse}
 body.hand-l #cardPay .row{flex-direction:row-reverse}
 body.hand-l #scanRow{flex-direction:row-reverse}
@@ -102,9 +105,6 @@ body.hand-l #stokTop{flex-direction:row-reverse}
 .ui-row{display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
 .ui-row .n{flex:1}
 .ui-row button{min-height:38px;padding:6px 12px}
-/* FIX: nav bottom tidak lagi menutupi konten tab lain */
-body.pay-fix:not(.t-kasir):not(.nav-bot) main{padding-bottom:14px}
-body.pay-fix:not(.t-kasir).nav-bot main{padding-bottom:80px}
 #t-atur .card{padding:0;overflow:hidden}
 .acc-head{display:flex;align-items:center;gap:10px;padding:16px;min-height:var(--btnh);cursor:pointer;font-size:18px;font-weight:700;user-select:none}
 .acc-head .acc-l{flex:1;min-width:0}
@@ -114,9 +114,7 @@ body.pay-fix:not(.t-kasir).nav-bot main{padding-bottom:80px}
 .acc-card{padding:0;overflow:hidden}
 .acc-head #bkInfo{margin:4px 0 0;font-weight:400;font-size:13px}
 .acc-body{padding:12px 16px 16px;border-top:1px solid var(--line)}
-/* Laporan lebar penuh */
 body.printing-report #printArea{width:100%!important;max-width:100%!important;font-size:11px}
-/* Dark mode */
 body.theme-dark{--bg:#111318;--card:#1c1f26;--txt:#e5e7eb;--mut:#9ca3af;--line:#2a2e38;--soft:#1f2330;--stat-crit-bg:#3a1a1a;--stat-crit-fg:#fca5a5;--stat-warn-bg:#3a2e0a;--stat-warn-fg:#fcd34d;--stat-info-bg:#0a2540;--stat-info-fg:#7dd3fc}
 body.theme-dark input,body.theme-dark select{background:#141720;color:var(--txt);border-color:#374151}
 body.theme-dark .receipt-success{background:linear-gradient(135deg,#1a3a24,#14311e);border-color:#2d5a3d;color:#7fd99f}
@@ -375,6 +373,7 @@ function uiFix(){const d=UI_DEF(),u=Object.assign(d,db.set.ui||{});
  if(!['auto','light','dark'].includes(u.theme))u.theme='auto';
  db.set.ui=u;return u}
 function applyUI(){const u=uiFix(),b=document.body;
+ b.classList.toggle('t-kasir',tab==='kasir');
  b.classList.toggle('pay-fix',u.pay==='fix');b.classList.toggle('nav-bot',u.nav==='bot');b.classList.toggle('hand-l',u.hand==='l');
  b.classList.remove('sz-l','sz-xl');if(u.size==='l')b.classList.add('sz-l');if(u.size==='xl')b.classList.add('sz-xl');
  b.classList.remove('theme-auto','theme-light','theme-dark');b.classList.add('theme-'+(u.theme||'auto'));
